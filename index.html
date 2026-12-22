@@ -29,7 +29,9 @@ p{color:#c9c4bf;line-height:1.65}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
 .options{display:grid;gap:11px}
 .option{width:100%;text-align:left;background:#242220;color:#f5f1ec;border:1px solid #49413b;border-radius:13px;padding:16px 18px;font-size:15px;line-height:1.45;cursor:pointer;transition:.16s}
-.option:hover{border-color:var(--orange);background:#30251e;transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.option:hover{border-color:var(--orange);background:#30251e;transform:translateX(3px)}}
+.option:focus{outline:none}
+.option:focus-visible{outline:2px solid var(--orange2);outline-offset:3px}
 .option.selected{border-color:var(--orange);background:#422615;box-shadow:inset 4px 0 var(--orange)}
 .option .letter{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#3b3028;color:var(--orange2);font-weight:900;margin-right:10px}
 .small{font-size:12px;color:#8e8984;margin-top:18px}
@@ -119,7 +121,7 @@ function renderQuestion(){updateProgress();const [q,opts]=questions[current];sli
 <div class="kicker">ПИТАННЯ ${current+1} / ${questions.length}</div>
 <h2>${q}</h2><div class="options">${opts.map((o,i)=>`<button class="option" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>
 <div class="actions"><button class="btn secondary" id="back" ${current===0?'disabled':''}>← НАЗАД</button></div>`;
-slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{answers[current]=Number(btn.dataset.i);current++;if(current<questions.length)renderQuestion();else renderResult();}));
+slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{answers[current]=Number(btn.dataset.i);btn.blur();current++;if(current<questions.length)renderQuestion();else renderResult();}));
 document.getElementById('back').addEventListener('click',()=>{if(current>0){current--;renderQuestion();}});
 }
 function renderResult(){
