@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Хто ти з плейлисту Мікі?</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--orange:#ff6a00;--orange2:#ff8a28;--muted:#aaa;--white:#f7f4f0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#382014 0,#17110e 32%,#0d0d0d 72%);color:var(--white);font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.wrap{width:min(760px,100%);min-height:570px;display:flex;flex-direction:column;justify-content:center}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.logo{color:var(--orange);font-weight:900}
+.progress{height:5px;background:#333;border-radius:9px;overflow:hidden;margin-bottom:26px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb15e);transition:width .25s}
+.slide{background:linear-gradient(145deg,rgba(31,31,31,.98),rgba(18,18,18,.98));border:1px solid #39302b;border-radius:22px;padding:clamp(24px,5vw,46px);box-shadow:0 22px 70px #0009;animation:appear .28s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.kicker{color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:13px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 18px;font-weight:900;letter-spacing:-2px}
+h2{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:0 0 24px}
+p{color:#c9c4bf;line-height:1.65}
+.accent{color:var(--orange)}
+.btn{border:0;border-radius:12px;background:var(--orange);color:#111;font-size:15px;font-weight:900;padding:15px 22px;cursor:pointer;transition:.18s;min-height:50px}
+.btn:hover{background:#ff8a28;transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:#292929;color:#f5f1ec;border:1px solid #49413b}
+.btn.secondary:hover{background:#38322e}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;background:#242220;color:#f5f1ec;border:1px solid #49413b;border-radius:13px;padding:16px 18px;font-size:15px;line-height:1.45;cursor:pointer;transition:.16s}
+.option:hover{border-color:var(--orange);background:#30251e;transform:translateX(3px)}
+.option.selected{border-color:var(--orange);background:#422615;box-shadow:inset 4px 0 var(--orange)}
+.option .letter{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#3b3028;color:var(--orange2);font-weight:900;margin-right:10px}
+.small{font-size:12px;color:#8e8984;margin-top:18px}
+.result{text-align:center}
+.result-photo{width:min(330px,100%);height:300px;object-fit:cover;border-radius:18px;border:2px solid var(--orange);margin:6px auto 22px;display:block;background:#242424}
+.result-name{font-size:clamp(32px,7vw,52px);margin:0 0 7px}
+.result-tag{color:var(--orange2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.result-desc{max-width:540px;margin:15px auto;color:#d1cbc5}
+.result-motto{color:var(--orange2);font-weight:800;font-style:italic;margin-top:18px}
+footer{text-align:center;color:#777;font-size:11px;margin-top:18px;letter-spacing:1px}
+@media(max-width:520px){body{padding:13px}.wrap{min-height:0}.slide{border-radius:17px;padding:24px 19px}.topline{font-size:10px}.option{padding:14px}.result-photo{height:250px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span class="logo">MIKI'S PLAYLIST</span><span id="counter">15 QUESTIONS</span></div>
+  <div class="progress"><span id="bar"></span></div>
+  <section class="slide" id="slide" aria-live="polite"></section>
+  <footer>BLACK · ORANGE · LOUD MUSIC</footer>
+</main>
+<script>
+const questions = [
+["Ти прокидаєшся і дізнаєшся, що став причиною міжнародного скандалу. Твоя реакція?",[
+"Цікаво, чи можна з цього зробити мистецтво.","Принаймні тепер мене всі знають.","АХАХАХА, ну зате є що згадати.","Я нічого не пояснюватиму."
+]],
+["Тобі потрібно організувати втечу з дуже нудної вечірки. Твій план?",[
+"Сказати, що побачив НЛО, і піти дивитися на небо.","Влаштувати настільки крутий момент, щоб усі пішли за тобою.","Відкрити вікно, увімкнути музику й зникнути.","Просто розчинитися в натовпі. Ніхто не повинен знати."
+]],
+["Який бізнес ти б відкрив, якби гроші не мали значення?",[
+"Магазин дивних вінтажних речей, де кожна має свою історію.","Нічний клуб, у якому кожен вечір — подія року.","Бар із живою рок-музикою, де постійно щось відбувається.","Заклад, у якому меню написане незрозумілою мовою, а персонал поводиться дивно."
+]],
+["Тобі повідомили, що завтра ти маєш виступити перед мільйоном людей. Що робиш сьогодні?",[
+"Пишу щось нове, бо раптом це буде найкращий виступ у житті.","Підбираю образ. Вихід має бути легендарним.","Беру гітару й репетирую до останнього.","Намагаюся зрозуміти, хто взагалі погодився на цю ідею."
+]],
+["Ти можеш узяти на безлюдний острів одну річ, якщо їжа й вода вже є. Що це буде?",[
+"Фотоапарат, щоб зафіксувати все це.","Дзеркало. Навіть на острові треба мати вигляд.","Електрогітара. Необхідне — необхідне.","Рація, щоб спілкуватися з кимось, але не обов'язково рятуватися."
+]],
+["Тобі дали 24 години без жодних наслідків. Що робитимеш?",[
+"Поїду кудись без квитків назад.","Влаштую наймасштабнішу вечірку.","Зроблю щось настільки божевільне, щоб розповідати про це роками.","Проведу день так, щоб ніхто не зміг зрозуміти, де я був."
+]],
+["Яку дивну посаду ти міг би обіймати?",[
+"Професійний спостерігач за заходами сонця.","Міністр естетики та красивих виходів.","Директор із непередбачуваних пригод.","Офіційний представник людей, які не хочуть нічого пояснювати."
+]],
+["Ти випадково знайшов секретну кімнату у власному будинку. Що там?",[
+"Стара колекція платівок і невідомих фотографій.","Гардероб із сотнями неймовірних образів.","Репетиційна база з усім необхідним для концерту.","Кімната, у якій стоїть один стілець і напис «ти дочекався»."
+]],
+["Яка ситуація найімовірніше станеться саме з тобою?",[
+"Заговорю з незнайомцем і випадково проведу з ним цілий день.","Потраплю на фото, яке потім розлетиться всюди.","Познайомлюся з кимось просто посеред якоїсь пригоди.","Опинюся в ситуації, яку неможливо пояснити."
+]],
+["Ти можеш стерти з історії людства одну річ. Що це буде?",[
+"Нудні розмови.","Поганий стиль.","Заборону на гучну музику.","Фразу «будь як усі»."
+]],
+["Тобі треба обрати собі особистого охоронця. Кого береш?",[
+"Старого філософа, який знає всі секрети світу.","Дуже стильну людину, яка виглядає небезпечніше за всіх.","Двометрового рокера, який нічого не боїться.","Людину в масці, про яку ніхто нічого не знає."
+]],
+["Ти знаходиш записку з написом «не відкривай до опівночі». Твої дії?",[
+"Збережу її, раптом це частина якоїсь цікавої історії.","Відкрию рівно опівночі. Драматизм має значення.","Відкрию одразу. Чого чекати?","Покладу поруч іншу записку: «а ти хто такий?»"
+]],
+["Якби твої думки транслювалися через гучномовець протягом дня, що було б найбільш незручним?",[
+"Мої нескінченні фантазії.","Коментарі про зовнішність усіх навколо.","Постійне бажання щось утнути.","Те, що я взагалі думаю про все підряд."
+]],
+["Ти став персонажем відеогри. Яка в тебе побічна місія?",[
+"Знайти 10 загублених вінілових платівок.","Зібрати найкращий гардероб у грі.","Виграти підпільний рок-концерт.","Знайти людину, яка залишає загадкові повідомлення на стінах."
+]],
+["Останнє питання. Ти помираєш від нудьги. Що тебе врятує?",[
+"Нова ідея, яка захопить мене на кілька тижнів.","Увага, музика й можливість відчути себе зіркою.","Адреналін, гучні акорди й хороша компанія.","Щось настільки дивне, що навіть я не очікував."
+]]
+];
+const results = [
+{name:"LENNY KRAVITZ",tag:"THE FREE SPIRIT",title:"Вільний дух",desc:"Ти живеш за власними правилами, любиш красу в дрібницях і вмієш знаходити натхнення там, де інші його не помічають. У тобі багато творчості, свободи й трохи вінтажного хаосу.",motto:"«Не забувай мріяти»",wiki:"Lenny_Kravitz",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Lenny_Kravitz_2014.jpg"},
+{name:"DUA LIPA",tag:"THE MAIN CHARACTER",title:"Головний персонаж",desc:"Ти вмієш створювати атмосферу й не боїшся бути помітним. У тебе є смак, амбіції та внутрішній саундтрек, під який навіть звичайний похід у магазин стає сценою кліпу.",motto:"«Я знаю, чого хочу»",wiki:"Dua_Lipa",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Dua_Lipa_2021.jpg"},
+{name:"SLASH",tag:"THE ROCK 'N' ROLL REBEL",title:"Рок-н-рольний бунтар",desc:"Ти не вмієш жити наполовину: тобі потрібні рух, пригоди, гучна музика й люди, з якими ніколи не нудно. Іноді спершу робиш, а вже потім думаєш — зате історії виходять легендарні.",motto:"«Якщо вже жити, то на повну»",wiki:"Slash_(musician)",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Slash_(musician).jpg"},
+{name:"SLIPKNOT",tag:"THE OUTSIDER",title:"Аутсайдер",desc:"Ти не збираєшся підлаштовуватися під чужі очікування. У тобі багато емоцій, власного бачення й любові до всього нестандартного. Ти цінуєш справжність і своїх людей.",motto:"«Нормальність переоцінена»",wiki:"Slipknot_(band)",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Slipknot_live_2019.jpg"}
+];
+let current=0, answers=[];
+const slide=document.getElementById('slide'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+function updateProgress(){bar.style.width=(current/questions.length*100)+'%';counter.textContent=current===0?'15 QUESTIONS':`${current} / ${questions.length}`;}
+function renderIntro(){current=0;answers=[];updateProgress();slide.innerHTML=`
+<div class="kicker">A MIKI FAN CLUB QUIZ</div>
+<h1>ХТО ТИ З<br><span class="accent">ПЛЕЙЛИСТУ МІКІ?</span></h1>
+<p>15 дивних запитань, 4 музичні особистості й один результат, який, можливо, пояснить трохи більше, ніж хотілося.</p>
+<p>Обирай те, що найбільше схоже на тебе. Не думай надто довго.</p>
+<div class="actions"><button class="btn" id="start">ПОЧАТИ ТЕСТ <span aria-hidden="true">↗</span></button></div>
+<div class="small">LENNY KRAVITZ · DUA LIPA · SLASH · SLIPKNOT</div>`;
+document.getElementById('start').addEventListener('click',()=>renderQuestion());}
+function renderQuestion(){updateProgress();const [q,opts]=questions[current];slide.innerHTML=`
+<div class="kicker">ПИТАННЯ ${current+1} / ${questions.length}</div>
+<h2>${q}</h2><div class="options">${opts.map((o,i)=>`<button class="option" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>
+<div class="actions"><button class="btn secondary" id="back" ${current===0?'disabled':''}>← НАЗАД</button></div>`;
+slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{answers[current]=Number(btn.dataset.i);current++;if(current<questions.length)renderQuestion();else renderResult();}));
+document.getElementById('back').addEventListener('click',()=>{if(current>0){current--;renderQuestion();}});
+}
+function renderResult(){
+const scores=[0,0,0,0];answers.forEach(a=>scores[a]++);const max=Math.max(...scores);const tied=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);const winner=tied[Math.floor(Math.random()*tied.length)];const r=results[winner];
+current=questions.length;updateProgress();bar.style.width='100%';counter.textContent='ТВІЙ РЕЗУЛЬТАТ';
+slide.innerHTML=`<div class="result"><div class="kicker">ТВІЙ РЕЗУЛЬТАТ</div><div class="result-tag">${r.tag}</div><h2 class="result-name">${r.name}</h2><img class="result-photo" id="resultPhoto" alt="Фото ${r.name}" src="${r.fallback}"><h2>${r.title}</h2><p class="result-desc">${r.desc}</p><div class="result-motto">${r.motto}</div><div class="actions" style="justify-content:center"><button class="btn" id="again">ПРОЙТИ ЩЕ РАЗ ↻</button></div></div>`;
+const img=document.getElementById('resultPhoto');
+fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(r.wiki)}`).then(x=>x.ok?x.json():Promise.reject()).then(data=>{if(data.thumbnail&&data.thumbnail.source)img.src=data.thumbnail.source;}).catch(()=>{});
+document.getElementById('again').addEventListener('click',renderIntro);
+}
+renderIntro();
+</script>
+</body>
+</html>
