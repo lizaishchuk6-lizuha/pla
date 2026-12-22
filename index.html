@@ -34,13 +34,13 @@ p{color:#c9c4bf;line-height:1.65}
 .option .letter{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#3b3028;color:var(--orange2);font-weight:900;margin-right:10px}
 .small{font-size:12px;color:#8e8984;margin-top:18px}
 .result{text-align:center}
-.result-photo{width:min(330px,100%);height:300px;object-fit:cover;border-radius:18px;border:2px solid var(--orange);margin:6px auto 22px;display:block;background:#242424}
+.result-photo{width:min(390px,100%);height:390px;object-fit:cover;object-position:center;border-radius:18px;border:2px solid var(--orange);margin:6px auto 8px;display:block;background:#242424}.photo-credit{font-size:10px;color:#89837d;margin:0 auto 20px}.photo-credit a{color:#a69d95;text-decoration:none}.photo-credit a:hover{color:var(--orange2)}
 .result-name{font-size:clamp(32px,7vw,52px);margin:0 0 7px}
 .result-tag{color:var(--orange2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
 .result-desc{max-width:540px;margin:15px auto;color:#d1cbc5}
 .result-motto{color:var(--orange2);font-weight:800;font-style:italic;margin-top:18px}
 footer{text-align:center;color:#777;font-size:11px;margin-top:18px;letter-spacing:1px}
-@media(max-width:520px){body{padding:13px}.wrap{min-height:0}.slide{border-radius:17px;padding:24px 19px}.topline{font-size:10px}.option{padding:14px}.result-photo{height:250px}}
+@media(max-width:520px){body{padding:13px}.wrap{min-height:0}.slide{border-radius:17px;padding:24px 19px}.topline{font-size:10px}.option{padding:14px}.result-photo{height:320px}}
 </style>
 </head>
 <body>
@@ -99,10 +99,10 @@ const questions = [
 ]]
 ];
 const results = [
-{name:"LENNY KRAVITZ",tag:"THE FREE SPIRIT",title:"Вільний дух",desc:"Ти живеш за власними правилами, любиш красу в дрібницях і вмієш знаходити натхнення там, де інші його не помічають. У тобі багато творчості, свободи й трохи вінтажного хаосу.",motto:"«Не забувай мріяти»",wiki:"Lenny_Kravitz",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Lenny_Kravitz_2014.jpg"},
-{name:"DUA LIPA",tag:"THE MAIN CHARACTER",title:"Головний персонаж",desc:"Ти вмієш створювати атмосферу й не боїшся бути помітним. У тебе є смак, амбіції та внутрішній саундтрек, під який навіть звичайний похід у магазин стає сценою кліпу.",motto:"«Я знаю, чого хочу»",wiki:"Dua_Lipa",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Dua_Lipa_2021.jpg"},
-{name:"SLASH",tag:"THE ROCK 'N' ROLL REBEL",title:"Рок-н-рольний бунтар",desc:"Ти не вмієш жити наполовину: тобі потрібні рух, пригоди, гучна музика й люди, з якими ніколи не нудно. Іноді спершу робиш, а вже потім думаєш — зате історії виходять легендарні.",motto:"«Якщо вже жити, то на повну»",wiki:"Slash_(musician)",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Slash_(musician).jpg"},
-{name:"SLIPKNOT",tag:"THE OUTSIDER",title:"Аутсайдер",desc:"Ти не збираєшся підлаштовуватися під чужі очікування. У тобі багато емоцій, власного бачення й любові до всього нестандартного. Ти цінуєш справжність і своїх людей.",motto:"«Нормальність переоцінена»",wiki:"Slipknot_(band)",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Slipknot_live_2019.jpg"}
+{name:"LENNY KRAVITZ",tag:"THE FREE SPIRIT",title:"Вільний дух",desc:"Ти живеш за власними правилами, любиш красу в дрібницях і вмієш знаходити натхнення там, де інші його не помічають. У тобі багато творчості, свободи й трохи вінтажного хаосу.",motto:"«Не забувай мріяти»",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Untold_2024_-_Lenny_Kravitz.jpg/1280px-Untold_2024_-_Lenny_Kravitz.jpg",credit:"Фото: Lucian Nuță · CC BY-SA 2.0",creditUrl:"https://commons.wikimedia.org/wiki/File:Untold_2024_-_Lenny_Kravitz.jpg"},
+{name:"DUA LIPA",tag:"THE MAIN CHARACTER",title:"Головний персонаж",desc:"Ти вмієш створювати атмосферу й не боїшся бути помітним. У тебе є смак, амбіції та внутрішній саундтрек, під який навіть звичайний похід у магазин стає сценою кліпу.",motto:"«Я знаю, чого хочу»",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dua_Lipa_N%C3%AEmes_2024-2.jpg/1920px-Dua_Lipa_N%C3%AEmes_2024-2.jpg",credit:"Фото: Punx · CC0",creditUrl:"https://commons.wikimedia.org/wiki/File:Dua_Lipa_N%C3%AEmes_2024-2.jpg"},
+{name:"SLASH",tag:"THE ROCK 'N' ROLL REBEL",title:"Рок-н-рольний бунтар",desc:"Ти не вмієш жити наполовину: тобі потрібні рух, пригоди, гучна музика й люди, з якими ніколи не нудно. Іноді спершу робиш, а вже потім думаєш — зате історії виходять легендарні.",motto:"«Якщо вже жити, то на повну»",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Slash_live_in_London_2022_%28Cropped%29.jpg/1920px-Slash_live_in_London_2022_%28Cropped%29.jpg",credit:"Фото: Kreepin Deth · CC BY-SA 4.0",creditUrl:"https://commons.wikimedia.org/wiki/File:Slash_live_in_London_2022_(Cropped).jpg"},
+{name:"SLIPKNOT",tag:"THE OUTSIDER",title:"Аутсайдер",desc:"Ти не збираєшся підлаштовуватися під чужі очікування. У тобі багато емоцій, власного бачення й любові до всього нестандартного. Ти цінуєш справжність і своїх людей.",motto:"«Нормальність переоцінена»",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Slipknot_2013_roskilde.jpg/1920px-Slipknot_2013_roskilde.jpg",credit:"Фото: Morten Jensen · CC BY 2.0",creditUrl:"https://commons.wikimedia.org/wiki/File:Slipknot_2013_roskilde.jpg"}
 ];
 let current=0, answers=[];
 const slide=document.getElementById('slide'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
@@ -125,9 +125,7 @@ document.getElementById('back').addEventListener('click',()=>{if(current>0){curr
 function renderResult(){
 const scores=[0,0,0,0];answers.forEach(a=>scores[a]++);const max=Math.max(...scores);const tied=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);const winner=tied[Math.floor(Math.random()*tied.length)];const r=results[winner];
 current=questions.length;updateProgress();bar.style.width='100%';counter.textContent='ТВІЙ РЕЗУЛЬТАТ';
-slide.innerHTML=`<div class="result"><div class="kicker">ТВІЙ РЕЗУЛЬТАТ</div><div class="result-tag">${r.tag}</div><h2 class="result-name">${r.name}</h2><img class="result-photo" id="resultPhoto" alt="Фото ${r.name}" src="${r.fallback}"><h2>${r.title}</h2><p class="result-desc">${r.desc}</p><div class="result-motto">${r.motto}</div><div class="actions" style="justify-content:center"><button class="btn" id="again">ПРОЙТИ ЩЕ РАЗ ↻</button></div></div>`;
-const img=document.getElementById('resultPhoto');
-fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(r.wiki)}`).then(x=>x.ok?x.json():Promise.reject()).then(data=>{if(data.thumbnail&&data.thumbnail.source)img.src=data.thumbnail.source;}).catch(()=>{});
+slide.innerHTML=`<div class="result"><div class="kicker">ТВІЙ РЕЗУЛЬТАТ</div><div class="result-tag">${r.tag}</div><h2 class="result-name">${r.name}</h2><img class="result-photo" id="resultPhoto" alt="Фото ${r.name}" src="${r.image}" loading="eager"><div class="photo-credit"><a href="${r.creditUrl}" target="_blank" rel="noopener">${r.credit}</a></div><h2>${r.title}</h2><p class="result-desc">${r.desc}</p><div class="result-motto">${r.motto}</div><div class="actions" style="justify-content:center"><button class="btn" id="again">ПРОЙТИ ЩЕ РАЗ ↻</button></div></div>`;
 document.getElementById('again').addEventListener('click',renderIntro);
 }
 renderIntro();
